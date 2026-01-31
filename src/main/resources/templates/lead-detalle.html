@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Lead</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #667eea;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-nuevo {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .badge-contactado {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .badge-calificado {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .badge-descartado {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #10b981;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            color: #fff;
+            font-size: 16px;
+            word-break: break-word;
+        }
+
+        .message-box {
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 32px;
+        }
+
+        .message-box .info-label {
+            margin-bottom: 12px;
+        }
+
+        .message-box .info-value {
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .actions-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 32px;
+        }
+
+        .actions-section h3 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .action-form {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        select {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        select option {
+            background: #1a1a2e;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .delete-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a th:href="@{/leads}" class="back-link">
+            ← Volver a la lista
+        </a>
+
+        <div class="card">
+            <div class="header">
+                <h1 th:text="${lead.nombre}">Nombre del Lead</h1>
+                <span class="badge" th:classappend="'badge-' + ${lead.estado.toString().toLowerCase()}"
+                    th:text="${lead.estado}">NUEVO</span>
+            </div>
+
+            <div th:if="${mensaje}" class="alert">
+                <span th:text="${mensaje}"></span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" th:text="${lead.email}">email@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Teléfono</div>
+                    <div class="info-value" th:text="${lead.telefono} ?: 'No proporcionado'">+52 55 1234 5678</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Empresa</div>
+                    <div class="info-value" th:text="${lead.empresa} ?: 'No proporcionada'">Empresa S.A.</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Fecha de Registro</div>
+                    <div class="info-value" th:text="${#temporals.format(lead.fechaRegistro, 'dd/MM/yyyy HH:mm')}">
+                        01/01/2024 10:00</div>
+                </div>
+            </div>
+
+            <div class="message-box" th:if="${lead.mensaje != null and !lead.mensaje.isEmpty()}">
+                <div class="info-label">Mensaje</div>
+                <div class="info-value" th:text="${lead.mensaje}">Mensaje del lead...</div>
+            </div>
+
+            <div class="actions-section">
+                <h3>Acciones</h3>
+                <form th:action="@{/leads/{id}/estado(id=${lead.id})}" method="post" class="action-form">
+                    <select name="estado">
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"
+                            th:selected="${e == lead.estado}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Actualizar Estado</button>
+                </form>
+
+                <div class="delete-section">
+                    <form th:action="@{/leads/{id}/eliminar(id=${lead.id})}" method="post"
+                        onsubmit="return confirm('¿Estás seguro de eliminar este lead?');">
+                        <button type="submit" class="btn btn-danger">Eliminar Lead</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

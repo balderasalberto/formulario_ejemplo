@@ -1,0 +1,23 @@
+# Reglas del Proyecto Leads Management
+
+## Contexto Técnico
+- **Lenguaje**: Java 17
+- **Framework**: Spring Boot 3.2+
+- **Frontend**: Thymeleaf + HTML5 + CSS (Diseño moderno/Glassmorphism)
+- **Base de Datos**: 
+  - Desarrollo: H2 (en memoria)
+  - Producción: MySQL (compatible con AWS RDS)
+- **Infraestructura**: AWS Elastic Beanstalk (Puerto 5000)
+
+## Convenciones de Código
+- **Idioma**: Usar ESPAÑOL para nombres de variables, métodos, clases y comentarios explicativos.
+- **Inyección de Dependencias**: Preferir siempre inyección por constructor sobre `@Autowired` en campos.
+- **Entidades JPA**: Usar validaciones (`@NotNull`, `@Size`) directamente en las entidades.
+- **Controladores**: Mantener los controladores ligeros; delegar lógica de negocio a los servicios (`@Service`).
+
+## Testing
+- Usar JUnit 5 y Mockito.
+- Preferir nombres de tests descriptivos en español (ej: `deberiaCrearLeadCorrectamente`).
+
+## AWS
+- Recordar siempre que el puerto para despliegue es el 5000 (definido en Procfile).
